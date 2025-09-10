@@ -6,13 +6,12 @@ const router = express.Router();
 router.post("/", async (req, res) => {
   try {
     const data = req.body;
-    const createUser = new playerModel(data);
-
+    const createUser =  new playerModel(data);
     const saveTHeData = await createUser.save();
     console.log("user saved successfully");
     res.status(200).json({ messgae: "User Saved Successfully..", saveTHeData });
   } catch (error) {
-    res.status(500).json({ error: "Internal Server Error.." });
+    res.status(500).json({ error: "Internal Server Error..",error });
   }
 });
 
